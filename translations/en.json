@@ -23,7 +23,7 @@
             "description": "Robotic avatars for the fire department<br><br>ECORP is a project that combines virtual reality and robotic avatars in the context of the fire department."
         },
         "servel": {
-        "description": "User experience and website analysis<br><br>SERVEL identified difficulties in the electoral address change process but was unable to determine their causes. A UX/UI analysis was conducted to identify the underlying issues."
+        "description": "User experience and website analysis<br><br>SERVEL (Chile's Electoral Service) identified difficulties in the electoral address change process but was unable to determine their causes. A UX/UI analysis was conducted to identify the underlying issues."
         }
     },
     "footer": {
@@ -92,7 +92,7 @@
 },
 
 "servel": {
-    "title": "SERVEL",
+    "title": "SERVEL (Chile's Electoral Service)",
     "subtitle": "SERVEL identified that a significant number of users were experiencing difficulties completing the electoral address change process, but was unable to determine the underlying causes. A UX/UI consultancy was therefore conducted to analyze the user experience and identify the main pain points in the process.",
     "description": "SERVEL identified that a significant number of users were experiencing difficulties completing the electoral address change process, but was unable to determine the underlying causes. <br><br>A UX/UI consultancy was conducted to analyze the user experience and identify the main obstacles preventing users from completing the process. <br><br>The goal of the consultancy was to identify problems and propose both quick-win improvements and long-term solutions.",
     "introImage": "assets/servel intro.png",
