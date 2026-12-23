@@ -1,0 +1,230 @@
+/* ==============================
+   ECORP
+
+   Benchmarking, user personas y propuesta.
+   Las filas deslizables y las pestañas están en cards.css;
+   las notas y la ficha de user persona, en vimu.css.
+============================== */
+
+.note p + p {
+    margin-top: 12px;
+}
+
+.note blockquote {
+    margin: 0 0 12px;
+    font-size: inherit;
+}
+
+
+/* ==============================
+   BENCHMARKING: nota con foto arriba
+============================== */
+
+.note--media {
+    padding-top: 0;
+    overflow: hidden;
+}
+
+.note--media .zoomable {
+    width: calc(100% + 56px);
+    margin: 0 -28px 24px;
+}
+
+.note--media .zoomable:focus-visible {
+    outline-offset: -6px;
+    border-radius: 28px;
+}
+
+.note--media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 892 / 371;
+    object-fit: cover;
+}
+
+
+/* ==============================
+   USER PERSONAS: una pestaña por persona
+   Las fichas comparten el mismo lugar: el alto no salta al cambiar.
+============================== */
+
+.personas {
+    --tab-count: 3;
+    width: 100%;
+}
+
+.personas-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+}
+
+.personas .showcase-shot {
+    height: auto;
+}
+
+.personas .persona-photo {
+    width: 220px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-position: 50% 20%;
+}
+
+.personas .persona-data {
+    justify-content: start;
+}
+
+.persona-quote {
+    margin: 0 0 20px;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+
+/* ==============================
+   PERSONALIDAD Y TECNOLOGÍA
+   --level: valor de 0 a 100
+============================== */
+
+.note .levels {
+    display: grid;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+/* relative: retiene el texto oculto dentro de la fila deslizable */
+.levels li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+}
+
+.level {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #E4E4E7;
+}
+
+.level::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--level) * 1%);
+    border-radius: inherit;
+    background-color: #1B75B6;
+}
+
+.level--point::before {
+    top: -4px;
+    bottom: -4px;
+    left: calc((100% - 18px) * var(--level) / 100);
+    width: 18px;
+    border-radius: 50%;
+}
+
+
+/* ==============================
+   PROPUESTA
+============================== */
+
+.brand {
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    padding: clamp(28px, 5vw, 48px) 24px;
+    background: #fff;
+}
+
+.brand-logo {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 1em;
+    font-family: 'Lato', sans-serif;
+    font-size: min(16px, 3.7cqi);
+    line-height: 1.3;
+    color: #3F4447;
+}
+
+.brand-logo svg {
+    height: 3.7em;
+}
+
+.brand-name {
+    font-size: 5em;
+    line-height: 1;
+    letter-spacing: .06em;
+    text-shadow: .17em 0 #E4E2E2;
+}
+
+.brand-text {
+    grid-column: 1 / -1;
+    margin-top: .6em;
+    padding-top: .7em;
+    border-top: 1px solid;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.keywords {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: min(1080px, 100% - 48px);
+    margin: 20px auto 0;
+    padding: 0;
+    list-style: none;
+}
+
+.keywords li {
+    padding: 8px 20px;
+    border-radius: 999px;
+    background-color: #1D1D1F;
+    color: #fff;
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 17px;
+}
+
+
+@media (max-width: 767.98px) {
+    .note--media {
+        padding-top: 0;
+    }
+
+    .note--media .zoomable {
+        width: calc(100% + 44px);
+        margin: 0 -22px 20px;
+    }
+
+    .note--media .zoomable:focus-visible {
+        border-radius: 20px;
+    }
+
+    .personas .persona-photo {
+        width: 160px;
+    }
+
+    .persona-quote {
+        font-size: 17px;
+    }
+
+    .keywords {
+        gap: 8px;
+    }
+
+    .keywords li {
+        padding: 6px 14px;
+        font-size: 16px;
+    }
+}

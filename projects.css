@@ -1,0 +1,312 @@
+/* ==============================
+   CARRUSEL DE PROYECTOS (portada)
+============================== */
+
+.projects {
+    --card-w: min(1100px, 86vw, 125vh);
+    --card-gap: 20px;
+    --page-dark: #0a0a0a;
+    padding-bottom: 5rem;
+}
+
+.projects-intro,
+.projects-panel {
+    width: var(--card-w);
+    margin-inline: auto;
+}
+
+.projects-viewport {
+    overflow-x: auto;
+    padding-block: 1.5rem 2rem;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.projects-viewport.is-ready {
+    overflow: hidden;
+    overflow: clip visible;
+}
+
+.projects-viewport.is-dragging,
+.projects-viewport.is-dragging a {
+    cursor: grabbing;
+}
+
+.projects-track {
+    display: flex;
+    gap: var(--card-gap);
+    padding-inline: calc((100% - var(--card-w)) / 2);
+}
+
+/* Con JS, cada tarjeta se coloca por separado para que el giro no tenga fin */
+.is-ready .projects-track {
+    display: grid;
+    padding-inline: 0;
+}
+
+.is-ready .project-card {
+    grid-area: 1 / 1;
+    will-change: transform;
+}
+
+.project-card {
+    flex: none;
+    width: var(--card-w);
+}
+
+.project-card-link {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--card-bg);
+    color: #fff;
+    text-decoration: none;
+    transition: transform .45s cubic-bezier(.19, 1, .22, 1);
+}
+
+.project-card-link:focus-visible {
+    outline: 3px solid #6db3ff;
+    outline-offset: 4px;
+}
+
+/* La imagen se ubica con --img-w / --img-x / --img-y (en % de la tarjeta) */
+.project-card-img {
+    position: absolute;
+    width: var(--img-w);
+    max-width: none;
+    height: auto;
+    left: var(--img-x);
+    top: var(--img-y);
+    pointer-events: none;
+}
+
+.project-card-frost {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.project-card-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 6rem 1.75rem 1.75rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .68) 55%, rgba(0, 0, 0, .85));
+}
+
+.project-card-caption h3 {
+    margin: 0 0 .25rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.project-card-caption p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, .85);
+}
+
+.project-card--vimu   { --card-bg: #dedbd1; --img-w: 155%;   --img-x: -8%;  --img-y: 0; }
+.project-card--ecorp  { --card-bg: #fff;    --img-w: 130%;   --img-x: -15%; --img-y: -8%; }
+.project-card--servel { --card-bg: #00263b; --img-w: 100%;   --img-x: 0;    --img-y: 9%; }
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card-link:hover {
+        transform: translateY(-8px);
+    }
+
+    .projects-arrow:hover {
+        background-color: #000;
+        color: #fff;
+    }
+
+    .projects-dark .projects-arrow:hover {
+        background-color: #fff;
+        color: #000;
+    }
+}
+
+
+/* ==============================
+   DESCRIPCIÓN Y FLECHAS
+============================== */
+
+.projects-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+/* Las tres descripciones comparten el mismo lugar: el alto no salta al cambiar */
+.projects-details {
+    display: grid;
+    flex: 1;
+    max-width: 38rem;
+}
+
+.project-detail {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility 0s .25s;
+}
+
+.project-detail.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .45s .15s, visibility 0s;
+}
+
+.project-detail p {
+    font-size: 20px;
+    margin-bottom: 1.5rem;
+}
+
+.projects-arrows {
+    display: flex;
+    gap: .75rem;
+}
+
+.projects-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    transition: background-color .2s, color .2s, transform .16s;
+}
+
+.projects-arrow:active {
+    transform: scale(.95);
+}
+
+.projects-arrow:focus-visible {
+    outline: 3px solid #0B65C3;
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   FONDO NEGRO AL ENTRAR
+============================== */
+
+html.has-projects,
+.has-projects body,
+.has-projects .nav-link,
+.has-projects footer p {
+    transition: background-color .6s ease, color .6s ease;
+}
+
+html.projects-dark,
+.projects-dark body {
+    background-color: #0a0a0a;
+    color: #fff;
+}
+
+.projects-dark .navbar {
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.projects-dark .navbar:has(.navbar-collapse.show)::before {
+    background-color: #1c1c1c;
+}
+
+.projects-dark .nav-link:not(.linkedIn:hover),
+.projects-dark #languageButton {
+    color: #fff;
+}
+
+.projects-dark footer .text-body-secondary {
+    color: #b5b5b5 !important;
+}
+
+.projects-dark #liveAlertBtn {
+    border-color: #6b6b6b;
+}
+
+.projects-dark #btn-back-to-top {
+    background: #fff;
+    border-color: #fff;
+    color: #000;
+}
+
+.projects-dark .projects-arrow {
+    border-color: rgba(255, 255, 255, .45);
+}
+
+.projects-dark .projects-arrow:focus-visible {
+    outline-color: #6db3ff;
+}
+
+
+/* ==============================
+   CELULAR
+============================== */
+
+@media (max-width: 767px) {
+    .projects {
+        --card-w: min(84vw, 420px);
+        --card-gap: 12px;
+        padding-bottom: 3rem;
+    }
+
+    .project-card-link {
+        aspect-ratio: 4 / 5;
+    }
+
+    .project-card-caption {
+        padding: 5rem 1.25rem 1.25rem;
+    }
+
+    .project-card-caption h3 {
+        font-size: 24px;
+    }
+
+    .project-card-caption p {
+        font-size: 16px;
+    }
+
+    .project-card--vimu   { --img-w: 344%; --img-x: -29.5%; --img-y: 0; }
+    .project-card--ecorp  { --img-w: 172%; --img-x: -36%; --img-y: 8%; }
+    .project-card--servel { --img-w: 204%; --img-x: -3%;  --img-y: 5%; }
+
+    .projects-panel {
+        flex-direction: column-reverse;
+        gap: 1.25rem;
+    }
+
+    .projects-arrows {
+        align-self: flex-end;
+    }
+
+    .project-detail p {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card-link,
+    .project-detail,
+    .project-detail.is-active,
+    html.has-projects,
+    .has-projects body,
+    .has-projects .nav-link,
+    .has-projects footer p {
+        transition: none;
+    }
+
+    .project-card-link:hover {
+        transform: none;
+    }
+}

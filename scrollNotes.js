@@ -5,8 +5,8 @@
 const section =
     document.querySelector(".laptops-scroll-section");
 
-const laptop =
-    document.querySelector(".laptop-mockup");
+const stage =
+    document.querySelector(".laptops-stage");
 
 const screen =
     document.querySelector(".laptop-screen");
@@ -22,54 +22,34 @@ const image2 =
 // ACTUALIZAR NOTEBOOK
 // ==============================
 
-function updateLaptop() {
+let progress = 0;
 
-    // ==============================
-    // POSICIÓN DE LA SECCIÓN
-    // ==============================
+// Cuánto se puede avanzar con el notebook fijo
+function getMaxScroll() {
+    return section.offsetHeight - stage.offsetHeight;
+}
 
-    const sectionTop =
-        section.getBoundingClientRect().top +
-        window.scrollY;
-
-    const sectionHeight =
-        section.offsetHeight;
-
-    const maxScroll =
-        sectionHeight -
-        window.innerHeight;
-
-    const currentScroll =
+// Punto de la página donde el notebook queda fijo
+function getStartScroll() {
+    return section.getBoundingClientRect().top +
         window.scrollY -
-        sectionTop;
+        parseFloat(getComputedStyle(stage).top);
+}
 
+function updateLaptop() {
 
     // ==============================
     // PROGRESO GENERAL
     // ==============================
 
-    const progress =
+    progress =
         Math.max(
             0,
             Math.min(
                 1,
-                currentScroll / maxScroll
+                (window.scrollY - getStartScroll()) / getMaxScroll()
             )
         );
-
-
-    // ==============================
-    // CENTRAR NOTEBOOK
-    // ==============================
-
-    const laptopWidth =
-        laptop.getBoundingClientRect().width;
-
-    const centerX =
-        (window.innerWidth - laptopWidth) / 2;
-
-    laptop.style.left =
-        `${centerX}px`;
 
 
     // ==============================
@@ -154,9 +134,32 @@ window.addEventListener(
     updateLaptop
 );
 
+// Si cambia el ancho con el notebook fijo en pantalla,
+// se mantiene el mismo punto de la animación.
+// (En móvil el alto cambia solo al ocultarse la barra del
+// navegador; ahí no hay que mover la página.)
+
+let lastWidth = window.innerWidth;
+
 window.addEventListener(
     "resize",
-    updateLaptop
+    () => {
+
+        const widthChanged =
+            window.innerWidth !== lastWidth;
+
+        lastWidth = window.innerWidth;
+
+        if (widthChanged && progress > 0 && progress < 1) {
+
+            window.scrollTo({
+                top: getStartScroll() + getMaxScroll() * progress,
+                behavior: "instant"
+            });
+        }
+
+        updateLaptop();
+    }
 );
 
 

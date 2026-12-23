@@ -1,0 +1,135 @@
+/* ==============================
+   IMÁGENES AMPLIABLES
+============================== */
+
+.zoomable {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: inherit;
+    cursor: zoom-in;
+}
+
+.zoomable:focus-visible {
+    outline: 3px solid #0B65C3;
+    outline-offset: 4px;
+}
+
+/* Capturas de SERVEL: el botón lleva la posición y la imagen lo llena */
+.zoomable-fill > img {
+    display: block;
+    width: 100%;
+    border-radius: inherit;
+}
+
+
+/* ==============================
+   VISOR
+============================== */
+
+/* Bloquea el scroll de la página */
+html:has(.lightbox[open]) {
+    overflow: hidden;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.78);
+}
+
+.lightbox::backdrop {
+    background: transparent;
+}
+
+.lightbox[open] {
+    animation: lightbox-in 0.18s ease-out;
+}
+
+@keyframes lightbox-in {
+    from { opacity: 0; }
+}
+
+.lightbox-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    touch-action: none; /* los gestos los maneja lightbox.js */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.lightbox-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    transform-origin: 0 0;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+}
+
+.lightbox-img.is-smooth {
+    transition: transform 0.22s ease-out;
+}
+
+.lightbox-img.is-zoomed {
+    cursor: grab;
+}
+
+.lightbox-img.is-dragging {
+    cursor: grabbing;
+}
+
+.lightbox-actions {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: calc(12px + env(safe-area-inset-right));
+    display: flex;
+    gap: 8px;
+}
+
+.lightbox-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #000;
+    font-size: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox-btn:hover {
+    background: #ececec;
+}
+
+.lightbox-btn:focus-visible {
+    outline: 3px solid #6db3ff;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox[open] {
+        animation: none;
+    }
+
+    .lightbox-img.is-smooth {
+        transition: none;
+    }
+}

@@ -1,0 +1,392 @@
+/* ==============================
+   TARJETAS (SERVEL)
+
+   Fila que se desliza hacia el lado. Las tarjetas parten
+   alineadas al contenido y salen por el borde derecho.
+============================== */
+
+.cards {
+    --card-w: min(78vw, 370px);
+    --card-gap: 20px;
+    --cards-edge: max(24px, (100% - 1080px) / 2);
+    margin-top: 24px;
+}
+
+.cards-track {
+    display: flex;
+    gap: var(--card-gap);
+    margin: 0;
+    padding: 6px var(--cards-edge);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--cards-edge);
+    scrollbar-width: none;
+}
+
+.cards-track::-webkit-scrollbar {
+    display: none;
+}
+
+.card-item {
+    flex: none;
+    width: var(--card-w);
+    scroll-snap-align: start;
+}
+
+
+/* ==============================
+   TARJETA
+   La captura completa se abre en el visor
+============================== */
+
+.card-media {
+    aspect-ratio: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+/* Capturas con bordes transparentes: el fondo continúa su barra gris */
+.card-media--barra {
+    background-color: #343A3F;
+}
+
+.card-media--barra-superior {
+    background-image: linear-gradient(#343A3F 20%, #fff 0);
+}
+
+/* --focus-x: qué parte de la captura queda a la vista
+   --zoom y --zoom-origin: acercamiento a la marca
+   --shot-h: alto de la captura; el resto lo llena el fondo */
+.card-media img {
+    display: block;
+    width: 100%;
+    height: var(--shot-h, 100%);
+    object-fit: cover;
+    object-position: var(--focus-x, 50%) 0;
+    scale: var(--zoom, 1);
+    transform-origin: var(--zoom-origin, 50% 50%);
+    transition: transform .6s cubic-bezier(.19, 1, .22, 1);
+}
+
+.card-text {
+    padding: 20px 14px 0;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.card-tag {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.card-tag.celeste { background-color: #DDF0F1; }
+.card-tag.naranja { background-color: #FBE5E1; }
+
+.card-text p {
+    margin: 8px 0 0;
+    font-size: 17px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: #6E6E73;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-media:hover img {
+        transform: scale(1.04);
+    }
+}
+
+
+/* ==============================
+   FLECHAS
+============================== */
+
+.cards-arrows {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px var(--cards-edge) 0;
+}
+
+.cards-arrows[hidden] {
+    display: none;
+}
+
+.cards-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #E4E4E7;
+    color: #000;
+    transition: background-color .2s, opacity .2s;
+}
+
+.cards-arrow:not(:disabled):hover {
+    background-color: #D5D5DA;
+}
+
+.cards-arrow:disabled {
+    opacity: .4;
+}
+
+.cards-arrow:focus-visible {
+    outline: 3px solid #0B65C3;
+    outline-offset: 3px;
+}
+
+
+/* A la izquierda, lejos del botón de volver arriba */
+@media (max-width: 1280px) {
+    .cards-arrows {
+        justify-content: flex-start;
+    }
+}
+
+
+/* ==============================
+   PROPUESTA: panel con pestañas
+
+   Panel, pestañas y texto usan .is-active. Los elementos
+   comparten el mismo lugar: el alto no salta al cambiar.
+============================== */
+
+.showcase {
+    width: min(1080px, 100% - 48px);
+    margin: 24px auto 0;
+    text-align: center;
+}
+
+.showcase-stage {
+    display: grid;
+    width: min(100%, 125vh);
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.showcase-shot,
+.showcase-text {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s, visibility 0s .5s;
+}
+
+.showcase-shot.is-active,
+.showcase-text.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .5s, visibility 0s;
+}
+
+.showcase-shot {
+    min-height: 0;
+    height: 100%;
+}
+
+.showcase-shot:focus-visible {
+    outline-offset: -6px;
+    border-radius: 28px;
+}
+
+.showcase-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+}
+
+/* Todas las pestañas miden lo mismo: la píldora solo se desplaza */
+.showcase-tabs {
+    --tab-pad: 5px;
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    max-width: 100%;
+    margin-top: 24px;
+    padding: var(--tab-pad);
+    border-radius: 999px;
+    background-color: #E8E8ED;
+}
+
+.showcase-tabs::before {
+    content: "";
+    position: absolute;
+    inset: var(--tab-pad) auto var(--tab-pad) var(--tab-pad);
+    width: calc((100% - 2 * var(--tab-pad)) / var(--tab-count, 2));
+    border-radius: 999px;
+    background-color: #1D1D1F;
+    transform: translateX(calc(100% * var(--tab-active, 0)));
+    transition: transform .5s cubic-bezier(.19, 1, .22, 1);
+}
+
+.showcase-tab {
+    position: relative;
+    min-height: 44px;
+    padding: 6px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #1D1D1F;
+    font-size: 17px;
+    line-height: 1.2;
+    transition: color .3s;
+}
+
+.showcase-tab[aria-selected="true"] {
+    color: #fff;
+}
+
+.showcase-tab:focus-visible {
+    outline: 3px solid #0B65C3;
+    outline-offset: 3px;
+}
+
+.showcase-texts {
+    display: grid;
+    max-width: 640px;
+    margin: 24px auto 0;
+}
+
+.showcase-text {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: #6E6E73;
+}
+
+/* Diagramas (VIMU): se ven completos sobre blanco, sin recortar */
+.showcase--diagramas {
+    --tab-count: 3;
+}
+
+.showcase--diagramas .showcase-stage {
+    background-color: #fff;
+}
+
+.showcase--diagramas .showcase-shot img {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* El formulario es más alto que el panel: al elegirlo baja
+   hasta el final y vuelve arriba, una sola vez */
+@media (min-width: 768px) {
+    .showcase-shot--recorrido.is-active img {
+        animation: showcase-recorrido 6s ease-in-out .7s;
+    }
+}
+
+@keyframes showcase-recorrido {
+    40%, 60% { object-position: 0 100%; }
+}
+
+@media (max-width: 767.98px) {
+    .showcase-stage {
+        width: min(100%, 75vh);
+        aspect-ratio: 1;
+    }
+
+    .showcase-tab {
+        padding-inline: 16px;
+        font-size: 16px;
+    }
+
+    .showcase-text {
+        font-size: 17px;
+    }
+
+    .showcase--diagramas .showcase-stage {
+        width: min(100%, 100vh);
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Tres pestañas en una línea desde 320 px */
+    .showcase--diagramas .showcase-tabs {
+        max-width: calc(100% + 24px);
+        margin-inline: -12px;
+    }
+
+    .showcase--diagramas .showcase-tab {
+        padding-inline: clamp(4px, (100vw - 270px) / 15, 16px);
+        font-size: clamp(12px, 3.6vw, 16px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-media img,
+    .showcase-shot,
+    .showcase-text,
+    .showcase-tabs::before {
+        transition: none;
+    }
+
+    .showcase-shot--recorrido.is-active img {
+        animation: none;
+    }
+
+    .card-media:hover img {
+        transform: none;
+    }
+}
+
+
+/* ==============================
+   MOSAICO (VIMU)
+
+   Una imagen a todo el ancho y dos debajo, sin recortar.
+   En celular van una bajo otra para que se lean.
+============================== */
+
+.mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 3vw, 36px);
+    width: min(1080px, 100% - 48px);
+    margin: 24px auto 0;
+}
+
+.mosaic > :first-child {
+    grid-column: 1 / -1;
+}
+
+.mosaic .zoomable {
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.mosaic img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 767.98px) {
+    .mosaic {
+        grid-template-columns: 1fr;
+    }
+
+    .mosaic .zoomable {
+        border-radius: 20px;
+    }
+}

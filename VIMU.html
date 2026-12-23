@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,15 +8,18 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+    <link rel="stylesheet" href="lightbox.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="vimu.css">
     <title>NICOLAS BARQUI UXUI</title>
 </head>
 <body>
 
 
 <!-- NAV -->
+<header>
 <nav class="navbar navbar-expand-lg px-3 px-lg-5">
 
     <button 
@@ -80,7 +83,9 @@
             </li>
         </ul>
     </div>
+    </div>
 </nav>
+</header>
 
 
 <button
@@ -91,8 +96,9 @@ id="btn-back-to-top"
 <i class="fa fa-angle-up"></i>
 </button>
 
-<div class="container d-flex flex-row justify-content-center">
-    <div class="col-md"></div>
+<main>
+<span id="zoom-label" hidden data-i18n="lightbox.open">Ampliar imagen</span>
+<section class="container d-flex flex-row justify-content-center" aria-labelledby="project-title">
 
     <div class="col-md-6 py-1 px-5">
 
@@ -107,264 +113,289 @@ id="btn-back-to-top"
             </ol>
         </nav>
 
-        <h1 class="py-3" data-i18n="vimu.title"></h1>
-        <div class="containerImg" role="button">
-            <img 
-                href="#popup-vimu"
-                src="assets/vimu intro.png"
+        <h1 class="py-3" id="project-title" data-i18n="vimu.title"></h1>
+        <button type="button" class="containerImg zoomable" aria-labelledby="zoom-label project-title">
+            <img
+                src="assets/web/vimu intro.webp"
                 data-i18n-src="vimu.introImage"
-                class="img-fluid enlarge open-popup"
-                alt="..."
+                class="img-fluid"
+                width="1920" height="700" alt="..."
             >
-        </div>
-        <div id="popup-vimu" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-            <img 
-                src="assets/vimu intro.png"
-                data-i18n-src="vimu.introImage"
-                alt=""
-                class="mpopup"
-            >
-        </div>
+        </button>
         <p data-i18n="vimu.description"></p>
     </div>
-    <div class="col-md"></div>
+</section>
+
+<section aria-labelledby="process">
+<div class="container d-flex flex-row justify-content-center ">
+  <div class="col-md-6 px-5 mt-5">
+    <h2 class="py-3" id="process" data-i18n="vimu.processTitle"></h2>
+    <p data-i18n="vimu.process"></p>
+  </div>
 </div>
 
-<div class="container d-flex flex-row justify-content-center ">
-    <div class="col-md"></div>
-        <div class="col-md-6 px-5 mt-5">
-            <h2 class="py-3" data-i18n="vimu.processTitle"></h2>
-            <p data-i18n="vimu.process"></p>
-                <div class="containerImg" role="button">
-                <img 
-                    href="#popup-dd"
-                    src="assets/doble diamante.png"
-                    data-i18n-src="vimu.doubleDiamond"
-                    class="img-fluid enlarge open-popup"
-                    alt="..."
-                >
+<div class="diamonds">
+    <div class="diamond">
+        <h4 class="diamond-title" data-i18n="vimu.problemTitle"></h4>
+        <div class="diamond-shape">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 .5 99.5 50 50 99.5 .5 50zM50 .5v99"/></svg>
+            <h5 class="diamond-phase" data-i18n="vimu.discoverTitle"></h5>
+            <p class="diamond-list" data-i18n="vimu.discoverItems"></p>
+            <h5 class="diamond-phase diamond-phase--right" data-i18n="vimu.defineTitle"></h5>
+            <ul class="diamond-list diamond-list--right" data-i18n="vimu.defineItems"></ul>
         </div>
-    <div id="popup-dd" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-        <img 
-            src="assets/doble diamante.png"
-            data-i18n-src="vimu.doubleDiamond"
-            alt=""
-        class="mpopup"
-        >
     </div>
-</div>  
-<div class="col-md"></div>
+    <div class="diamond">
+        <h4 class="diamond-title" data-i18n="vimu.solutionTitle"></h4>
+        <div class="diamond-shape">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 .5 99.5 50 50 99.5 .5 50zM50 .5v99"/></svg>
+            <h5 class="diamond-phase" data-i18n="vimu.developTitle"></h5>
+            <ul class="diamond-list" data-i18n="vimu.developItems"></ul>
+            <h5 class="diamond-phase diamond-phase--right" data-i18n="vimu.deliverTitle"></h5>
+            <ul class="diamond-list diamond-list--right" data-i18n="vimu.deliverItems"></ul>
+            <p class="diamond-loop"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> <span data-i18n="vimu.iterative"></span></p>
+        </div>
+    </div>
 </div>
+</section>
+<section aria-labelledby="information">
 <div class="container d-flex flex-row justify-content-center ">
-<div class="col-md"></div>
-<div class="col-md-6 px-5 mt-5">
-    <h3 class="py-3" data-i18n="vimu.informationTitle"></h3>
+  <div class="col-md-6 px-5 mt-5">
+    <h3 class="py-3" id="information" data-i18n="vimu.informationTitle"></h3>
     <p data-i18n="vimu.information"></p>
-    <div class="containerImg" role="button">
-    <img 
-        href="#popup-entrevista"
-        src="assets/entrevista.png"
-        data-i18n-src="vimu.interviewImage"
-        class="img-fluid enlarge open-popup"
-        alt="..."
-    >
+  </div>
 </div>
-<div id="popup-entrevista" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-    <img 
-        src="assets/entrevista.png"
-        data-i18n-src="vimu.interviewImage"
-        alt=""
-        class="mpopup"
-    >
-</div>
-  </div>  
-  <div class="col-md"></div>
-</div>
+
+<h4 class="notes-heading" id="interview" data-i18n="vimu.interviewTitle"></h4>
+<ol class="notes notes--four" aria-labelledby="interview">
+    <li class="note">
+        <h5 class="note-title" data-i18n="vimu.interview1Title"></h5>
+        <ul data-i18n="vimu.interview1Items"></ul>
+    </li>
+    <li class="note">
+        <h5 class="note-title" data-i18n="vimu.interview2Title"></h5>
+        <ul data-i18n="vimu.interview2Items"></ul>
+    </li>
+    <li class="note">
+        <h5 class="note-title" data-i18n="vimu.interview3Title"></h5>
+        <ul data-i18n="vimu.interview3Items"></ul>
+    </li>
+    <li class="note">
+        <h5 class="note-title" data-i18n="vimu.interview4Title"></h5>
+        <ul data-i18n="vimu.interview4Items"></ul>
+    </li>
+</ol>
+</section>
+<section aria-labelledby="insights">
 <div class="container d-flex flex-row justify-content-center ">
-  <div class="col-md"></div>
   <div class="col-md-6 px-5 mt-5">
-    <h3 class="py-3" data-i18n="vimu.insightsTitle"></h3>
+    <h3 class="py-3" id="insights" data-i18n="vimu.insightsTitle"></h3>
     <p data-i18n="vimu.insights"></p>
-    <div class="containerImg" role="button">
-      <img href="#popup-insight" src="assets/insight.png" class="img-fluid enlarge open-popup" alt="...">
-    </div>
-    <div id="popup-insight" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-        <img src="assets/insight.png" alt="">
-    </div>
-      <p class="mt-4" data-i18n="vimu.museumInsights"></p>
-      <p class="fw-bolder" data-i18n="vimu.museumEngagement"></p>
-  </div>  
-  <div class="col-md"></div>
+  </div>
 </div>
 
+<ul class="notes" aria-labelledby="insights">
+    <li class="note note--quote" data-i18n="vimu.insight1"></li>
+    <li class="note note--quote" data-i18n="vimu.insight2"></li>
+    <li class="note note--quote" data-i18n="vimu.insight3"></li>
+    <li class="note note--quote note--dark" data-i18n="vimu.museumEngagement"></li>
+</ul>
+<button type="button" class="zoomable panel" aria-labelledby="zoom-label insights">
+    <img src="assets/web/insight.webp" width="1117" height="542" loading="lazy" alt="">
+</button>
+</section>
+
+<section aria-labelledby="user-persona">
 <div class="container d-flex flex-row justify-content-center ">
-  <div class="col-md"></div>
   <div class="col-md-6 px-5 mt-5">
-    <h3 class="py-3" data-i18n="vimu.userPersonaTitle"></h3>
+    <h3 class="py-3" id="user-persona" data-i18n="vimu.userPersonaTitle"></h3>
     <p data-i18n="vimu.userPersona"></p>
-    <div class="containerImg" role="button">
-    <img 
-        href="#popup-userpersona"
-        src="assets/userpersona.png"
-        data-i18n-src="vimu.userPersonaImage"
-        class="img-fluid enlarge open-popup"
-        alt="..."
-    >
-</div>
-<div id="popup-userpersona" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-    <img 
-        src="assets/userpersona.png"
-        data-i18n-src="vimu.userPersonaImage"
-        alt=""
-        class="mpopup"
-    >
-</div>
-  </div>  
-  <div class="col-md"></div>
+  </div>
 </div>
 
+<div class="persona">
+    <img class="persona-photo" src="assets/web/fernanda.webp" width="403" height="390" loading="lazy" alt="">
+    <div>
+        <span class="persona-tag" data-i18n="vimu.personaTag"></span>
+        <h4 class="persona-name" id="persona-name">Fernanda Bustamante</h4>
+        <dl class="persona-data">
+            <div>
+                <dt data-i18n="vimu.personaAgeLabel"></dt>
+                <dd data-i18n="vimu.personaAge"></dd>
+            </div>
+            <div>
+                <dt data-i18n="vimu.personaJobLabel"></dt>
+                <dd data-i18n="vimu.personaJob"></dd>
+            </div>
+            <div>
+                <dt data-i18n="vimu.personaCityLabel"></dt>
+                <dd data-i18n="vimu.personaCity"></dd>
+            </div>
+            <div>
+                <dt data-i18n="vimu.personaEducationLabel"></dt>
+                <dd data-i18n="vimu.personaEducation"></dd>
+            </div>
+        </dl>
+    </div>
+</div>
+<div class="cards">
+    <ul class="cards-track" aria-labelledby="persona-name">
+        <li class="card-item note">
+            <h5 class="note-title" data-i18n="vimu.personaBioTitle"></h5>
+            <p data-i18n="vimu.personaBio"></p>
+        </li>
+        <li class="card-item note">
+            <h5 class="note-title" data-i18n="vimu.personaMotivationTitle"></h5>
+            <ul data-i18n="vimu.personaMotivation"></ul>
+        </li>
+        <li class="card-item note">
+            <h5 class="note-title" data-i18n="vimu.personaCultureTitle"></h5>
+            <ul data-i18n="vimu.personaCulture"></ul>
+        </li>
+        <li class="card-item note">
+            <h5 class="note-title" data-i18n="vimu.personaFutureTitle"></h5>
+            <ul data-i18n="vimu.personaFuture"></ul>
+        </li>
+        <li class="card-item note">
+            <h5 class="note-title" data-i18n="vimu.personaExpectationsTitle"></h5>
+            <ul data-i18n="vimu.personaExpectations"></ul>
+        </li>
+        <li class="card-item note">
+            <h5 class="note-title" data-i18n="vimu.personaPainsTitle"></h5>
+            <ul data-i18n="vimu.personaPains"></ul>
+        </li>
+    </ul>
+    <div class="cards-arrows" hidden>
+        <button type="button" class="cards-arrow">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            <span class="visually-hidden" data-i18n="vimu.previousCard"></span>
+        </button>
+        <button type="button" class="cards-arrow">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <span class="visually-hidden" data-i18n="vimu.nextCard"></span>
+        </button>
+    </div>
+</div>
+</section>
+
+<section aria-labelledby="user-journey">
 <div class="container d-flex flex-row justify-content-center ">
-  <div class="col-md"></div>
   <div class="col-md-6 px-5 mt-5">
-  <h3 class="py-3" data-i18n="vimu.userJourneyTitle"></h3>
-  <p data-i18n="vimu.userJourney"></p>
-    <div class="containerImg" role="button">
-    <img 
-        href="#popup-userjourney"
-        src="assets/userjourney.png"
-        data-i18n-src="vimu.userJourneyImage"
-        class="img-fluid enlarge open-popup"
-        alt="..."
-    >
-</div>
-<div id="popup-userjourney" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-    <img 
-        src="assets/userjourney.png"
-        data-i18n-src="vimu.userJourneyImage"
-        alt=""
-        class="mpopup"
-    >
-</div>
-  </div>  
-  <div class="col-md"></div>
+    <h3 class="py-3" id="user-journey" data-i18n="vimu.userJourneyTitle"></h3>
+    <p data-i18n="vimu.userJourney"></p>
+  </div>
 </div>
 
+<div class="journey">
+    <button type="button" class="zoomable" aria-labelledby="zoom-label user-journey">
+        <img src="assets/web/userjourney.webp" data-i18n-src="vimu.userJourneyImage" width="1846" height="896" loading="lazy" alt="">
+    </button>
+</div>
+</section>
+
+<section aria-labelledby="design-process">
 <div class="container d-flex flex-row justify-content-center ">
-  <div class="col-md"></div>
   <div class="col-md-6 px-5 mt-5">
-    <h3 class="py-3" data-i18n="vimu.designProcessTitle"></h3>
+    <h3 class="py-3" id="design-process" data-i18n="vimu.designProcessTitle"></h3>
     <p data-i18n="vimu.designProcess"></p>
-    <h4 class="py-3" data-i18n="vimu.ideaTitle"></h4>
-    <div class="containerImg" role="button">
-    <img 
-        href="#popup-lluvia"
-        src="assets/lluvia de ideas.png"
-        data-i18n-src="vimu.brainstormingImage"
-        class="img-fluid enlarge open-popup mb-4"
-        alt="..."
-    >
-</div>
-<div id="popup-lluvia" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-    <img 
-        src="assets/lluvia de ideas.png"
-        data-i18n-src="vimu.brainstormingImage"
-        alt=""
-        class="mpopup"
-    >
-</div>
-    <h4 class="py-3" data-i18n="vimu.moodboardTitle"></h4>
-    <div class="containerImg" role="button">
-    <img 
-        href="#popup-moodboard"
-        src="assets/moodboard.png"
-        data-i18n-src="vimu.moodboardImage"
-        class="img-fluid enlarge open-popup mb-4"
-        alt="..."
-    >
-</div>
-<div id="popup-moodboard" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-    <img 
-        src="assets/moodboard.png"
-        data-i18n-src="vimu.moodboardImage"
-        alt=""
-        class="mpopup"
-    >
+  </div>
 </div>
 
-<h4 class="py-3" data-i18n="vimu.flowTitle"></h4>
-<div class="containerImg" role="button">
-    <img 
-        href="#popup-flujo"
-        src="assets/flujo.png"
-        data-i18n-src="vimu.flowImage"
-        class="img-fluid enlarge open-popup mb-4"
-        alt="..."
-    >
+<div class="showcase showcase--diagramas">
+    <div class="showcase-stage" role="tabpanel" id="process-panel" aria-labelledby="design-process">
+        <button type="button" class="zoomable showcase-shot is-active" aria-labelledby="zoom-label idea">
+            <img src="assets/web/lluvia de ideas.webp" data-i18n-src="vimu.brainstormingImage" width="1409" height="776" loading="lazy" alt="">
+        </button>
+        <button type="button" class="zoomable showcase-shot" aria-labelledby="zoom-label moodboard">
+            <img src="assets/web/moodboard.webp" data-i18n-src="vimu.moodboardImage" width="1823" height="778" loading="lazy" alt="">
+        </button>
+        <button type="button" class="zoomable showcase-shot" aria-labelledby="zoom-label flow">
+            <img src="assets/web/flujo.webp" data-i18n-src="vimu.flowImage" width="1282" height="901" loading="lazy" alt="">
+        </button>
+    </div>
+    <div class="showcase-tabs" role="tablist" aria-labelledby="design-process">
+        <button type="button" class="showcase-tab" role="tab" id="idea" aria-controls="process-panel" aria-selected="true" data-i18n="vimu.ideaTitle">Lluvia de ideas</button>
+        <button type="button" class="showcase-tab" role="tab" id="moodboard" aria-controls="process-panel" aria-selected="false" tabindex="-1" data-i18n="vimu.moodboardTitle">Moodboard</button>
+        <button type="button" class="showcase-tab" role="tab" id="flow" aria-controls="process-panel" aria-selected="false" tabindex="-1" data-i18n="vimu.flowTitle">Flujo</button>
+    </div>
 </div>
-<div id="popup-flujo" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-    <img 
-        src="assets/flujo.png"
-        data-i18n-src="vimu.flowImage"
-        alt=""
-        class="mpopup"
-    >
-</div>
-</div>  
-<div class="col-md"></div>
-</div>
+</section>
 
+<section aria-labelledby="wireframe">
 <div class="container d-flex flex-row justify-content-center ">
-  <div class="col-md"></div>
   <div class="col-md-6 px-5 mt-5">
-    <h3 class="py-3" data-i18n="vimu.wireframeTitle"></h3>
+    <h3 class="py-3" id="wireframe" data-i18n="vimu.wireframeTitle"></h3>
     <p data-i18n="vimu.wireframe"></p>
-    <div class="containerImg" role="button">
-    <img 
-        href="#popup-wireframe"
-        src="assets/wireframe.png"
-        data-i18n-src="vimu.wireframeImage"
-        class="img-fluid enlarge open-popup"
-        alt="..."
-    >
-</div>
-<div id="popup-wireframe" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-    <img 
-        src="assets/wireframe.png"
-        data-i18n-src="vimu.wireframeImage"
-        alt=""
-        class="mpopup"
-    >
-</div>
-  </div>  
-  <div class="col-md"></div>
+  </div>
 </div>
 
-<div class="container d-flex flex-row justify-content-center ">
-  <div class="col-md"></div>
-  <div class="col-md-6 px-5 mt-5">
-    <h3 class="py-3" data-i18n="vimu.highFidelityTitle"></h3>
-    <p class="pb-4" data-i18n="vimu.highFidelity"></p>
-    <div class="containerImg mb-4" role="button">
-      <img href="#popup-altaf1" src="assets/altafielidad 1.png" class="img-fluid enlarge open-popup" alt="...">
+<div class="cards cards--sketches">
+    <ul class="cards-track" aria-labelledby="wireframe">
+        <li class="card-item">
+            <button type="button" class="zoomable card-media sketch" aria-labelledby="zoom-label sketch-1">
+                <img src="assets/web/boceto abre app.webp" width="356" height="728" loading="lazy" alt="">
+            </button>
+            <h4 class="sketch-title" id="sketch-1" data-i18n="vimu.sketch1"></h4>
+        </li>
+        <li class="card-item">
+            <button type="button" class="zoomable card-media sketch" aria-labelledby="zoom-label sketch-2">
+                <img src="assets/web/boceto home.webp" width="356" height="728" loading="lazy" alt="">
+            </button>
+            <h4 class="sketch-title" id="sketch-2" data-i18n="vimu.sketch2"></h4>
+        </li>
+        <li class="card-item">
+            <button type="button" class="zoomable card-media sketch" aria-labelledby="zoom-label sketch-3">
+                <img src="assets/web/boceto busqueda.webp" width="356" height="728" loading="lazy" alt="">
+            </button>
+            <h4 class="sketch-title" id="sketch-3" data-i18n="vimu.sketch3"></h4>
+        </li>
+        <li class="card-item">
+            <button type="button" class="zoomable card-media sketch" aria-labelledby="zoom-label sketch-4">
+                <img src="assets/web/boceto eventos.webp" width="356" height="728" loading="lazy" alt="">
+            </button>
+            <h4 class="sketch-title" id="sketch-4" data-i18n="vimu.sketch4"></h4>
+        </li>
+        <li class="card-item">
+            <button type="button" class="zoomable card-media sketch" aria-labelledby="zoom-label sketch-5">
+                <img src="assets/web/boceto perfil.webp" width="356" height="728" loading="lazy" alt="">
+            </button>
+            <h4 class="sketch-title" id="sketch-5" data-i18n="vimu.sketch5"></h4>
+        </li>
+    </ul>
+    <div class="cards-arrows" hidden>
+        <button type="button" class="cards-arrow">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            <span class="visually-hidden" data-i18n="vimu.previousCard"></span>
+        </button>
+        <button type="button" class="cards-arrow">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <span class="visually-hidden" data-i18n="vimu.nextCard"></span>
+        </button>
     </div>
-    <div id="popup-altaf1" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-        <img src="assets/altafielidad 1.png" alt="" class="mpopup">
-    </div>
-    <div class="containerImg mb-4" role="button">
-      <img href="#popup-coloresytipo" src="assets/coloresytipo.png" class="img-fluid enlarge open-popup" alt="...">
-    </div>
-    <div id="popup-coloresytipo" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-        <img src="assets/coloresytipo.png" alt="" class="mpopup">
-    </div>
-    <div class="containerImg" role="button">
-      <img href="#popup-altaf2" src="assets/altafidelidad2.gif" class="img-fluid enlarge open-popup" alt="...">
-    </div>
-    <div id="popup-altaf2" class="mfp-hide d-flex flex-row justify-content-center align-items-center" role="button">
-        <img src="assets/altafidelidad2.gif" alt="" class="mpopup">
-    </div>
-  </div>  
-  <div class="col-md"></div>
 </div>
+</section>
+
+<section aria-labelledby="high-fidelity">
+<div class="container d-flex flex-row justify-content-center ">
+  <div class="col-md-6 px-5 mt-5">
+    <h3 class="py-3" id="high-fidelity" data-i18n="vimu.highFidelityTitle"></h3>
+    <p data-i18n="vimu.highFidelity"></p>
+  </div>
+</div>
+
+<div class="mosaic">
+    <button type="button" class="zoomable" aria-labelledby="zoom-label high-fidelity">
+        <img src="assets/web/altafidelidad2.webp" width="1200" height="650" loading="lazy" alt="">
+    </button>
+    <button type="button" class="zoomable" aria-labelledby="zoom-label high-fidelity">
+        <img src="assets/web/altafielidad 1.webp" width="1920" height="1257" loading="lazy" alt="">
+    </button>
+    <button type="button" class="zoomable" aria-labelledby="zoom-label high-fidelity">
+        <img src="assets/web/coloresytipo.webp" width="1920" height="1257" loading="lazy" alt="">
+    </button>
+</div>
+</section>
+</main>
 
 <!-- FOOTER-->
 
@@ -372,31 +403,17 @@ id="btn-back-to-top"
     <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4">
         <p class="col-md-4 mb-0 text-body-secondary">BQI@UXUI</p>
         <p class="smalltxt" data-i18n="footer.message"></p>
+    </footer>
 </div>
 
 <!-- Scripts -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script src="script.js"></script>
 
-    <script type="text/javascript">
-        $(document).ready(function ($) {
-            $('.open-popup').magnificPopup({
-                type: 'inline',
-                fixedContentPos: true,
-                closeBtnInside: false,
-                showCloseBtn: false,
-                closeOnBgClick: true,
-                closeOnContentClick: true,
-                preloader: false,
-                removalDelay: 160,
-                mainClass: 'mfp-fade'
-            });
-        });
-    </script>
+<script src="cards.js"></script>
+
+<script src="lightbox.js"></script>
+
 </body>
 </html>

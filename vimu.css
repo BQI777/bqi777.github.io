@@ -1,0 +1,380 @@
+/* ==============================
+   VIMU
+
+   Doble diamante, notas, user persona, user journey y bocetos.
+   Las filas deslizables, las pestañas y el mosaico están en cards.css.
+============================== */
+
+.diamonds,
+.notes,
+.cards .note,
+.persona {
+    font-family: 'Familjen Grotesk', sans-serif;
+}
+
+.diamonds,
+.notes,
+.notes-heading,
+.persona,
+.panel {
+    width: min(1080px, 100% - 48px);
+    margin: 24px auto 0;
+}
+
+
+/* ==============================
+   DOBLE DIAMANTE
+   El texto crece con cada diamante (cqi)
+============================== */
+
+.diamonds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.diamond {
+    container-type: inline-size;
+}
+
+.diamond + .diamond {
+    border-left: 2px dashed #6E6E73;
+}
+
+.diamond-title {
+    margin: 0 0 16px;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.diamond-shape {
+    position: relative;
+    aspect-ratio: 1;
+    font-size: clamp(12px, 4cqi, 20px);
+    line-height: 1.3;
+}
+
+.diamond-shape svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+    stroke: #1D1D1F;
+    stroke-width: 2;
+}
+
+.diamond-shape path {
+    vector-effect: non-scaling-stroke;
+}
+
+.diamond-phase {
+    position: absolute;
+    top: 3%;
+    right: 60%;
+    margin: 0;
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.diamond-phase--right {
+    right: auto;
+    left: 60%;
+}
+
+.diamond-list {
+    position: absolute;
+    top: 52%;
+    right: 53%;
+    display: grid;
+    gap: .6em;
+    max-width: 36%;
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    letter-spacing: 0;
+    text-align: right;
+    list-style: none;
+    transform: translateY(-50%);
+}
+
+.diamond-list--right {
+    right: auto;
+    left: 53%;
+    text-align: left;
+}
+
+/* Descubrir es una suma, no una lista */
+p.diamond-list {
+    display: block;
+    right: 57%;
+    text-align: center;
+}
+
+/* Corta la línea central del diamante */
+.diamond-loop {
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    margin: 0;
+    padding: .2em .4em;
+    background-color: #fff;
+    font-size: .95em;
+    font-weight: 700;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+
+/* ==============================
+   NOTAS: tarjetas de solo texto
+============================== */
+
+.notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.notes--four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.notes-heading {
+    font-weight: 500;
+    text-align: center;
+}
+
+.note {
+    padding: 28px;
+    border-radius: 28px;
+    background-color: #fff;
+}
+
+.note-title {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.note p,
+.note ul {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: #6E6E73;
+}
+
+.note ul {
+    padding-left: 1.1em;
+    list-style: disc;
+}
+
+.note li + li {
+    margin-top: 8px;
+}
+
+.note--quote {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.note--dark {
+    background-color: #1D1D1F;
+    color: #fff;
+}
+
+.panel {
+    margin-top: 20px;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.panel img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* ==============================
+   USER PERSONA
+============================== */
+
+.persona {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.persona-photo {
+    flex: none;
+    width: 240px;
+    height: 240px;
+    border-radius: 28px;
+    object-fit: cover;
+}
+
+.persona-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background-color: #FFD900;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.persona-name {
+    margin: 8px 0 16px;
+    font-weight: 700;
+}
+
+.persona-data {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 12px 36px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.persona-data dt {
+    font-weight: 400;
+    color: #6E6E73;
+}
+
+.persona-data dd {
+    margin: 0;
+}
+
+
+/* ==============================
+   USER JOURNEY
+   Más ancho que el resto, para que se lea. Si no cabe,
+   se desliza hacia el lado en vez de achicarse.
+============================== */
+
+.journey {
+    width: min(1400px, 100% - 48px);
+    margin: 24px auto 0;
+    border-radius: 28px;
+    background-color: #fff;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+}
+
+.journey .zoomable {
+    min-width: 1200px;
+    overflow: hidden;
+}
+
+.journey .zoomable:focus-visible {
+    outline-offset: -6px;
+    border-radius: 28px;
+}
+
+/* La imagen trae márgenes blancos a los lados: quedan fuera */
+.journey img {
+    display: block;
+    width: 114%;
+    max-width: none;
+    height: auto;
+    margin-left: -5%;
+}
+
+
+/* ==============================
+   BOCETOS
+============================== */
+
+.cards--sketches {
+    --card-w: min(62vw, 260px);
+}
+
+.sketch {
+    aspect-ratio: 3 / 5;
+    padding: 20px;
+}
+
+.card-media.sketch img {
+    object-fit: contain;
+}
+
+.sketch-title {
+    margin: 14px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+@media (max-width: 991.98px) {
+    .notes--four {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .diamonds {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        max-width: 440px;
+    }
+
+    .diamond + .diamond {
+        border-left: 0;
+    }
+
+    .notes {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .note {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .note--quote {
+        font-size: 17px;
+    }
+
+    .panel {
+        border-radius: 20px;
+    }
+
+    .persona {
+        gap: 20px;
+    }
+
+    .persona-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .notes--four {
+        grid-template-columns: 1fr;
+    }
+
+    .persona {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .persona-photo {
+        width: 160px;
+        height: 160px;
+    }
+
+    .persona-data {
+        gap: 12px 24px;
+    }
+}

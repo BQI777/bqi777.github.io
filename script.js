@@ -77,38 +77,6 @@ function backToTop() {
 
 
 // ==============================
-// MAGNIFIC POPUP
-// ==============================
-
-$('.open-popup').magnificPopup({
-    type: 'image',
-
-    closeBtnInside: false,
-    closeOnContentClick: true,
-    closeOnBgClick: true,
-
-    callbacks: {
-        open: function () {
-            var self = this;
-
-            self.wrap.on('click.pinhandler', 'img', function () {
-                self.wrap.toggleClass('mfp-force-scrollbars');
-            });
-        },
-
-        beforeClose: function () {
-            this.wrap.off('click.pinhandler');
-            this.wrap.removeClass('mfp-force-scrollbars');
-        }
-    },
-
-    image: {
-        verticalFit: false
-    }
-});
-
-
-// ==============================
 // SISTEMA DE IDIOMAS
 // ==============================
 
@@ -117,6 +85,8 @@ async function loadLanguage(language) {
     const response = await fetch(`translations/${language}.json`);
 
     translations = await response.json();
+
+    document.documentElement.lang = language;
 
 
     // ==============================
